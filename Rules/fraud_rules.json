@@ -1,0 +1,107 @@
+[
+    {
+        "category": "Payment Scam",
+        "keywords": [
+            "registration fee",
+            "application fee",
+            "joining fee",
+            "training fee",
+            "processing fee",
+            "security deposit",
+            "certificate fee",
+            "pay before interview",
+            "advance payment",
+            "refundable deposit",
+            "laptop charge",
+            "laptop fee",
+            "equipment fee"
+        ],
+        "score": 20,
+        "reason": "Employer requests payment before hiring."
+    },
+
+    {
+        "category": "Urgency",
+        "keywords": [
+            "immediate joining",
+            "immediatejoining",
+            "join immediately",
+            "urgent hiring",
+            "hiring immediately",
+            "start today",
+            "limited vacancies",
+            "only today",
+            "act fast"
+        ],
+        "score": 5,
+        "reason": "Job uses urgency or pressure tactics."
+    },
+
+    {
+        "category": "Messaging Apps",
+        "keywords": [
+            "whatsapp",
+            "telegram",
+            "signal",
+            "contact on whatsapp",
+            "message on telegram"
+        ],
+        "score": 10,
+        "reason": "Recruitment through messaging apps."
+    },
+
+    {
+        "category": "No Interview",
+        "keywords": [
+            "no interview",
+            "without interview",
+            "direct selection",
+            "instant selection",
+            "guaranteed selection"
+        ],
+        "score": 10,
+        "reason": "No interview or guaranteed selection."
+    },
+
+    {
+        "category": "Salary",
+        "keywords": [
+            "earn lakhs",
+            "easy money",
+            "high income",
+            "guaranteed income",
+            "work one hour",
+            "earn daily",
+            "weekly income"
+        ],
+        "score": 15,
+        "reason": "Unrealistic salary or earnings."
+    },
+
+    {
+        "category": "Experience",
+        "keywords": [
+            "no experience required",
+            "anyone can apply",
+            "freshers welcome",
+            "immediate offer",
+            "no experience needed"
+        ],
+        "score": 3,
+        "reason": "Very broad hiring criteria."
+    },
+
+    {
+        "category": "Documents",
+        "keywords": [
+            "aadhaar copy",
+            "pan card copy",
+            "bank account",
+            "otp",
+            "cvv",
+            "upi pin"
+        ],
+        "score": 25,
+        "reason": "Sensitive personal or banking information requested."
+    }
+]

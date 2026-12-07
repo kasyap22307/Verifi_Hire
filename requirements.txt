@@ -1,0 +1,33 @@
+# Backend
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+python-multipart
+
+# AI / LLM
+groq
+openai
+langchain
+langchain-community
+langchain-core
+langchain-groq
+
+# RAG
+chromadb
+sentence-transformers
+pypdf
+
+# Machine Learning
+numpy
+pandas
+scikit-learn
+joblib
+
+# Database
+sqlalchemy
+pymysql
+
+# Utilities
+requests
+httpx

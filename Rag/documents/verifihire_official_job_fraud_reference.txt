@@ -1,0 +1,52 @@
+VERIFIHIRE RAG KNOWLEDGE DOCUMENT
+Title: Indian Government Guidance on Online Job Fraud
+Prepared from official Government of India sources
+Accessed: 06 December 2026
+
+SOURCE 1
+Organisation: Indian Cyber Crime Coordination Centre (I4C), National Cybercrime Threat Analytics Unit
+Document: Advisory TAU/ADV/004, dated 8 April 2025
+Title: Rise in "Fake CAPTCHA Filling Jobs" Based Cybercrime
+Official source URL:
+https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORY%20TAU-ADV-004_Captcha%20Filling%20Fraud_08.04.2025.pdf
+
+Key points from the advisory:
+- Fraudulent CAPTCHA-filling job offers may promise high earnings for minimal effort.
+- Such schemes may contact jobseekers through social media, job portals, messages, or emails.
+- Scammers may collect personal data and demand upfront payments.
+- Requested payments may be described as registration fees, training fees, or software/application charges.
+- Victims may later be denied payment or withdrawals and asked for further payments described as taxes, processing charges, commissions, or membership upgrades.
+- Red flags identified by the advisory include upfront payment, unrealistic earning promises, delayed or denied withdrawals, and heavy emphasis on referral programmes.
+- The advisory recommends researching a platform's legitimacy and avoiding sharing sensitive personal or financial information.
+- It says cyber fraud can be reported by calling 1930 or through https://www.cybercrime.gov.in/.
+
+SOURCE 2
+Organisation: National Career Service (NCS), Ministry of Labour & Employment, Government of India
+Official source URL:
+https://www.ncs.gov.in/
+
+Key points from the NCS website:
+- NCS services are free; NCS does not charge fees for registration, job applications, or interview processing.
+- Jobseekers should not pay fees to employers for NCS-related employment services.
+- Some websites, employers, or individuals falsely claim association with NCS or use its logo.
+- Jobseekers should verify information through the official NCS website.
+- NCS lists support.ncs@gov.in and helpline 1514 for checking suspicious NCS-related communications.
+- Cyber fraud can be reported at helpline 1930.
+
+SOURCE 3
+Organisation: Ministry of Home Affairs, Government of India
+Document: User Manual for National Cybercrime Reporting Portal
+Section: 5.1.6 Online Job Fraud
+Official source URL:
+https://cybercrime.gov.in/UploadMedia/MHA-CitizenManualReportOtherCyberCrime-v10.pdf
+
+Key points from the manual:
+- Online job fraud includes deceiving jobseekers with false hopes of employment, high salaries, or extra income and taking money from them.
+- Preserve evidence such as SMS screenshots, sender details, emails, attachments, social-media URLs, user IDs, email addresses, contact numbers, and job details.
+- Do not delete original messages, emails, screenshots, or website URLs because they may be needed by law-enforcement agencies.
+
+USAGE NOTE FOR VERIFIHIRE
+This document is a reference summary, not a fraud-verification database.
+A listed warning sign is not proof that a particular job is fake. Use the source context, the job description, and independent verification together.
+Do not treat every mention of urgency, messaging apps, free email, or a non-HTTPS URL as conclusive evidence of fraud.
+For international job offers, verify the employer and recruiting agent through appropriate official channels.

@@ -1,0 +1,5 @@
+Model,Threshold Type,Threshold,Accuracy,Precision,Recall,F1 Score,ROC-AUC,True Negative,False Positive,False Negative,True Positive
+Logistic Regression,Default,0.5,0.9683,0.6329,0.8475,0.7246,0.9636,2224,58,18,100
+Logistic Regression,Tuned,0.6062,0.9783,0.7578,0.822,0.7886,0.9636,2251,31,21,97
+Random Forest,Default,0.5,0.9758,0.8488,0.6186,0.7157,0.9745,2269,13,45,73
+Random Forest,Tuned,0.325,0.9708,0.6622,0.8305,0.7368,0.9745,2232,50,20,98
