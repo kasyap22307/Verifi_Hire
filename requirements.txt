@@ -31,3 +31,5 @@ pymysql
 # Utilities
 requests
 httpx
+
+beautifulsoup4

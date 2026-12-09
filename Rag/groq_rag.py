@@ -104,13 +104,15 @@ def retrieve_knowledge(query, top_k=3):
 
 def explain_job_risk(
     job_description,
+    source_url,
     ml_prediction,
     risk_result,
     rule_result,
     email_result,
     url_result,
-    ml_probability=None,
-    ml_threshold=None
+    ml_probability,
+    ml_threshold,
+    final_verdict
 ):
 
     # --------------------------------------
@@ -177,6 +179,9 @@ The supplied module results are the only evidence for this specific job assessme
 JOB DESCRIPTION:
 {job_description[:5000]}
 
+SOURCE URL:
+{source_url if source_url else "Not Provided"}
+
 MACHINE LEARNING RESULT:
 Prediction: {ml_prediction}
 Fake probability: {ml_probability}
@@ -185,8 +190,8 @@ Classification threshold: {ml_threshold}
 FINAL RISK ASSESSMENT:
 {risk_result}
 
-FINAL RISK ASSESSMENT:
-{risk_result}
+FINAL VERDICT:
+{final_verdict}
 
 RULE ENGINE RESULT:
 {rule_result}
@@ -211,9 +216,20 @@ STRICT EVIDENCE RULES:
    These are different measurements.
 4. The final risk score is NOT a probability of fraud.
 5. A warning sign is not definitive proof of fraud.
-6. If no URL was provided, explicitly say:
-   "No URL was provided, so website analysis could not be performed."
-   Do not describe the URL result as a successful security check.
+6. Handle URL analysis consistently.
+
+   • If SOURCE URL is "Not Provided" and URL Analysis status is
+     "Not Provided", state that URL analysis could not be performed.
+
+   • If a SOURCE URL is provided and URL Analysis status is
+     "Safe", explain that the submitted URL appears legitimate
+     based on VerifiHire's URL Analyzer.
+
+   • If a SOURCE URL is provided and URL Analysis status is
+     "Risk", explain the detected URL risks.
+
+   • Never state that "No URL was provided" when a SOURCE URL
+     is available.
 7. If no email was found, say that email analysis could not be performed.
 8. A free email provider is a caution signal, not proof of fraud.
 9. HTTP, uncommon domain extensions, and messaging apps are not
@@ -241,35 +257,49 @@ STRICT REFERENCE RULES:
 
 RECOMMENDATIONS:
 
-18. Give practical safety recommendations related to the actual
-    detected warning signs.
-19. Do not recommend contacting a specific authority or using a
-    specific phone number, email address, or website unless that
-    information is explicitly available in the supplied references.
-20. Do not claim that every legitimate employer conducts interviews.
-21. Do not claim that every legitimate employer follows the same
-    recruitment process.
-22. Never claim that the company, recruiter, email, or website
-    has been independently verified.
-23. Do not say that the company is fraudulent solely because
-    the model or rules identified warning signs.
-24. The ML model provides a classification and fake probability.
-    It does not identify individual suspicious words or phrases.
-25. Attribute individual warning signs only to the module that
-    actually detected them.
-26. Rule Engine findings must come from rule_result.
-    Email findings must come from email_result.
-    URL findings must come from url_result.
-27. Never attribute a rule-engine or email-analyzer finding
-    to the ML model.
-28. Never claim that retrieved references confirm all detected
-    warning signs.
-29. Do not use Knowledge numbers as evidence unless the
-    corresponding retrieved content is actually available.
-30. If source support is uncertain, do not attribute the claim
-    to that source. State that the retrieved references do not
-    establish it.
+18. Tailor recommendations according to the final risk level.
 
+19. If the final risk level is LOW:
+    - Recommend proceeding with normal caution.
+    - Suggest verifying the recruiter through the official company website.
+    - Advise against sharing sensitive personal or financial information until an offer is verified.
+    - Do NOT recommend reporting the posting to authorities.
+
+20. If the final risk level is MEDIUM:
+    - Recommend independently verifying the company, recruiter, email address, and website.
+    - Advise not to pay any registration or processing fees.
+    - Suggest confirming interview details before proceeding.
+
+21. If the final risk level is HIGH:
+    - Recommend avoiding payments or sharing sensitive information.
+    - Suggest reporting the posting to the platform if multiple fraud indicators are present.
+    - Recommend applying only through official company websites.
+
+22. Never recommend reporting a posting solely because of one weak warning indicator.
+
+23. Never claim that the company, recruiter, email, or website has been independently verified.
+
+24. The ML model provides a classification and fraud probability only.
+
+25. Attribute individual warning signs only to the module that detected them.
+
+26. Rule Engine findings must come only from rule_result.
+
+27. Email findings must come only from email_result.
+
+28. URL findings must come only from url_result.
+
+29. Never claim that retrieved references confirm all detected warning signs.
+
+30. If retrieved references do not explicitly support a finding, clearly state that it was detected by VerifiHire's own analysis modules.
+
+31. If the URL or email analyzer detects a reserved domain
+    (.example, .invalid, .test, localhost), do not suggest that
+    the domain may belong to a legitimate company.
+
+32. Clearly state that reserved/testing domains cannot be used
+    to verify a real organization identity.
+    
 OUTPUT REQUIREMENTS:
 
 Use these headings:

@@ -12,7 +12,9 @@
             "pay before interview",
             "advance payment",
             "refundable deposit",
-            "laptop charge",
+            "consultancy fee",
+            "offer letter fee",
+            "background verification fee",
             "laptop fee",
             "equipment fee"
         ],
@@ -24,14 +26,15 @@
         "category": "Urgency",
         "keywords": [
             "immediate joining",
-            "immediatejoining",
             "join immediately",
             "urgent hiring",
             "hiring immediately",
             "start today",
             "limited vacancies",
             "only today",
-            "act fast"
+            "act fast",
+            "apply immediately",
+            "last chance"
         ],
         "score": 5,
         "reason": "Job uses urgency or pressure tactics."
@@ -44,7 +47,10 @@
             "telegram",
             "signal",
             "contact on whatsapp",
-            "message on telegram"
+            "message on telegram",
+            "dm on whatsapp",
+            "join telegram",
+            "contact via telegram"
         ],
         "score": 10,
         "reason": "Recruitment through messaging apps."
@@ -57,51 +63,66 @@
             "without interview",
             "direct selection",
             "instant selection",
-            "guaranteed selection"
+            "guaranteed selection",
+            "100% selection",
+            "no screening",
+            "no assessment"
         ],
         "score": 10,
         "reason": "No interview or guaranteed selection."
     },
 
     {
-        "category": "Salary",
+        "category": "Unrealistic Salary",
         "keywords": [
             "earn lakhs",
             "easy money",
-            "high income",
             "guaranteed income",
-            "work one hour",
             "earn daily",
-            "weekly income"
+            "weekly income",
+            "earn ₹5000 daily",
+            "earn 10000 per day",
+            "double your income",
+            "work one hour",
+            "unlimited income"
         ],
         "score": 15,
-        "reason": "Unrealistic salary or earnings."
+        "reason": "Job promises unrealistic earnings."
     },
 
     {
-        "category": "Experience",
+        "category": "Broad Hiring Criteria",
         "keywords": [
-            "no experience required",
             "anyone can apply",
-            "freshers welcome",
-            "immediate offer",
-            "no experience needed"
+            "everyone selected",
+            "100% placement",
+            "100% selection",
+            "no qualification required",
+            "earn without skills"
         ],
-        "score": 3,
-        "reason": "Very broad hiring criteria."
+        "score": 5,
+        "reason": "Job uses unrealistically broad hiring criteria."
     },
 
     {
-        "category": "Documents",
+        "category": "Sensitive Information Request",
         "keywords": [
-            "aadhaar copy",
-            "pan card copy",
-            "bank account",
-            "otp",
-            "cvv",
-            "upi pin"
+            "share bank account details",
+            "bank account number",
+            "send bank account details",
+            "share your aadhaar",
+            "aadhaar card copy",
+            "pan card copy before interview",
+            "share otp",
+            "otp verification",
+            "share cvv",
+            "upi pin",
+            "atm pin",
+            "debit card number",
+            "credit card number",
+            "internet banking password"
         ],
         "score": 25,
-        "reason": "Sensitive personal or banking information requested."
+        "reason": "Employer requests sensitive personal or financial information."
     }
 ]

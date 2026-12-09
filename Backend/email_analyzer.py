@@ -13,6 +13,18 @@ FREE_EMAIL_PROVIDERS = {
     "rediffmail.com"
 }
 
+RESERVED_DOMAINS = {
+    "example.com",
+    "example.org",
+    "example.net",
+    "localhost"
+}
+
+RESERVED_TLDS = {
+    "example",
+    "invalid",
+    "test"
+}
 
 class EmailAnalyzer:
 
@@ -45,18 +57,53 @@ class EmailAnalyzer:
 
         domain = email.split("@")[1]
 
+        # Reserved domains
+        if domain in RESERVED_DOMAINS:
+
+            result["score"] += 30
+
+            result["reasons"].append({
+                "category": "Reserved Domain",
+                "message": "Reserved or testing email domain detected.",
+                "matched": domain
+            })
+
+        # Reserved TLDs
+        tld = domain.split(".")[-1]
+
+        if tld in RESERVED_TLDS:
+
+            result["score"] += 30
+
+            result["reasons"].append({
+            "category": "Reserved TLD",
+            "message": f"The '.{tld}' domain is reserved for testing and documentation.",
+            "matched": tld
+        })
+
         # Free email provider
         if domain in FREE_EMAIL_PROVIDERS:
 
             result["score"] += 20
-            result["status"] = "Risk"
+            if domain in FREE_EMAIL_PROVIDERS:
 
-            result["reasons"].append({
-                "category": "Free Email",
-                "message": "Free email provider used.",
+                result["score"] += 10
+
+                result["reasons"].append({
+                "category": "Free Email Provider",
+                "message": "Recruiter is using a free email provider. This is a caution signal but not proof of fraud.",
                 "matched": domain
             })
 
+            result["reasons"].append({
+            "category": "Free Email Provider",
+             "message": "Recruiter is using a free email provider. This is a caution signal but not proof of fraud.",
+             "matched": domain
+        })
+        if result["score"] > 0:
+            result["status"] = "Risk"
+        else:
+            result["status"] = "Safe"
         return result
 
 

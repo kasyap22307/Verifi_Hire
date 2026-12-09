@@ -1,28 +1,59 @@
 from urllib.parse import urlparse
 import ipaddress
 
-SUSPICIOUS_TLDS = {
-    "xyz",
-    "top",
-    "click",
-    "work",
-    "buzz",
-    "gq",
-    "tk",
-    "ml",
-    "cf"
-}
+
+# ==========================================
+# URL SHORTENERS
+# ==========================================
 
 SHORTENERS = {
     "bit.ly",
     "tinyurl.com",
-    "t.co",
     "goo.gl",
+    "t.co",
+    "ow.ly",
+    "buff.ly",
     "is.gd",
     "cutt.ly",
-    "rebrand.ly"
+    "rb.gy",
+    "shorturl.at"
 }
 
+# ==========================================
+# RESERVED / TEST DOMAINS
+# ==========================================
+
+RESERVED_DOMAINS = {
+    "example.com",
+    "example.org",
+    "example.net",
+    "localhost"
+}
+
+RESERVED_TLDS = {
+    "example",
+    "invalid",
+    "test"
+}
+# ==========================================
+# SUSPICIOUS TLDS
+# ==========================================
+
+SUSPICIOUS_TLDS = {
+    "xyz",
+    "top",
+    "click",
+    "gq",
+    "tk",
+    "cf",
+    "ml",
+    "ga"
+}
+
+
+# ==========================================
+# URL ANALYZER
+# ==========================================
 
 class URLAnalyzer:
 
@@ -39,10 +70,32 @@ class URLAnalyzer:
 
             parsed = urlparse(url)
 
-            # HTTPS Check
-            if parsed.scheme != "https":
+            if (
+                parsed.scheme.lower() not in ("http", "https")
+                or not parsed.hostname
+                or parsed.username
+                or parsed.password
+            ):
+                raise ValueError("Invalid URL")
+
+            domain = parsed.hostname.lower()
+
+            if domain.startswith("www."):
+                domain = domain[4:]
+            # Reserved domains (documentation/testing)
+            if domain in RESERVED_DOMAINS:
+
+                result["score"] += 25
+
+                result["reasons"].append({
+                "category": "Reserved Domain",
+                "message": "Reserved or testing domain detected. This is not a real company website.",
+                "matched": domain
+                })
+            # HTTPS check
+            if parsed.scheme.lower() != "https":
+
                 result["score"] += 15
-                result["status"] = "Risk"
 
                 result["reasons"].append({
                     "category": "Security",
@@ -50,16 +103,10 @@ class URLAnalyzer:
                     "matched": parsed.scheme
                 })
 
-            domain = parsed.netloc.lower()
-
-            if domain.startswith("www."):
-                domain = domain[4:]
-
             # URL Shortener
             if domain in SHORTENERS:
 
                 result["score"] += 20
-                result["status"] = "Risk"
 
                 result["reasons"].append({
                     "category": "Shortened URL",
@@ -70,16 +117,32 @@ class URLAnalyzer:
             # IP Address
             try:
 
-                ipaddress.ip_address(domain)
+                ip = ipaddress.ip_address(domain)
 
-                result["score"] += 25
-                result["status"] = "Risk"
+                if (
+                    ip.is_private
+                    or ip.is_loopback
+                    or ip.is_reserved
+                    or ip.is_link_local
+                ):
 
-                result["reasons"].append({
-                    "category": "IP Address",
-                    "message": "IP address used instead of domain.",
-                    "matched": domain
-                })
+                    result["score"] += 30
+
+                    result["reasons"].append({
+                        "category": "Private IP",
+                        "message": "Private or local IP address detected. Legitimate public job websites should not use local network addresses.",
+                        "matched": domain
+                    })
+
+                else:
+                
+                    result["score"] += 25
+
+                    result["reasons"].append({
+                        "category": "IP Address",
+                        "message": "Public IP address used instead of a domain name.",
+                        "matched": domain
+                    })
 
             except ValueError:
                 pass
@@ -92,60 +155,39 @@ class URLAnalyzer:
                 if tld in SUSPICIOUS_TLDS:
 
                     result["score"] += 20
-                    result["status"] = "Risk"
 
                     result["reasons"].append({
                         "category": "Suspicious TLD",
                         "message": f"Suspicious top-level domain (.{tld}).",
                         "matched": tld
                     })
+            # Reserved TLDs
+            if "." in domain:
 
-        except Exception:
+                tld = domain.split(".")[-1]
 
-            result["score"] += 30
+            if tld in RESERVED_TLDS:
+
+                result["score"] += 25
+
+                result["reasons"].append({
+                "category": "Reserved TLD",
+                "message": f"The '.{tld}' top-level domain is reserved for documentation/testing and is not used by legitimate organizations.",
+                "matched": tld
+                })        
+
+            if result["score"] > 0:
+                result["status"] = "Risk"
+
+        except Exception as error:
+
+            result["score"] = 30
             result["status"] = "Risk"
 
             result["reasons"].append({
                 "category": "Invalid URL",
-                "message": "Invalid URL format.",
-                "matched": url
+                "message": f"Invalid URL: {error}",
+                "matched": str(url)
             })
 
         return result
-
-
-if __name__ == "__main__":
-
-        analyzer = URLAnalyzer()
-
-        urls = [
-            "https://careers.microsoft.com",
-            "http://fake-job.xyz",
-            "https://bit.ly/joboffer",
-            "https://192.168.1.1/login"
-        ]
-
-        for url in urls:
-
-            print("=" * 60)
-            print("URL:", url)
-            result = analyzer.analyze(url)
-
-            print("=" * 60)
-            print("URL    :", url)
-            print("Score  :", result["score"])
-            print("Status :", result["status"])
-            
-            print("\nReasons:")
-            
-            if result["reasons"]:
-            
-                for item in result["reasons"]:
-                
-                    print(f"\nCategory : {item['category']}")
-                    print(f"Reason   : {item['message']}")
-                    print(f"Matched  : {item['matched']}")
-            
-            else:
-            
-                print("No issues detected.")
